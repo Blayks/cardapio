@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sabiá Lanches | Cardápio digital</title>
+<meta name="description" content="Hambúrguer alto, porção para dividir e suco feito na hora. Lanchonete de bairro, do almoço ao fim da noite.">
+<meta name="theme-color" content="#FFC629">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Sabiá Lanches | Cardápio digital">
+<meta property="og:description" content="Hambúrguer alto, porção para dividir e suco feito na hora. Lanchonete de bairro, do almoço ao fim da noite.">
+<meta property="og:url" content="https://blayks.github.io/cardapio/sabia-lanches/">
+<meta property="og:image" content="https://blayks.github.io/cardapio/sabia-lanches/fotos/capa.jpg">
+<link rel="icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@900&#38;family=Figtree:wght@400;600;700;800&#38;display=swap">
+<style>
+:root{--letras:7;--principal:#FFC629;--principal-texto:#1d1512;--toldo:#E23A24;--fonte-titulo:"Gabarito";--fonte-texto:"Figtree"}
+/* Ideia visual: o toldo de lanchonete. Listras no topo e recortes em onda
+   separando as categorias, cada uma num campo de cor do restaurante.
+   Nenhum dado ou cor de restaurante mora aqui: tudo chega por variáveis. */
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:60px;color-scheme:light;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--principal);color:#1d1512;font:16px/1.5 var(--fonte-texto),system-ui,sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3,p,ul{margin:0}
+h1,h2,h3{font-family:var(--fonte-titulo),system-ui,sans-serif;font-weight:900;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:break-word}
+a{color:inherit}
+:focus-visible{outline:3px solid #1d1512;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+
+.demo{background:#1d1512;color:#fff;text-align:center;font-size:14px;padding:8px 16px}
+
+/* capa: cartaz com frase gigante, prato saltando do disco e selo de preço */
+.capa{position:relative;overflow:hidden;color:var(--principal-texto);--eixo:50% 62%;
+  background:repeating-conic-gradient(from 4deg at var(--eixo),color-mix(in srgb,var(--principal) 91%,#fff) 0 8deg,var(--principal) 8deg 16deg)}
+.toldo{position:relative;z-index:3;height:calc(var(--l)*1.1);--l:40px;--r:calc(var(--l)/2);
+  background:
+    radial-gradient(circle at var(--r) 0,var(--toldo) calc(var(--r) - .5px),#0000 var(--r)) 0 100%/calc(var(--l)*2) var(--r) repeat-x,
+    radial-gradient(circle at calc(var(--r)*3) 0,#fff calc(var(--r) - .5px),#0000 var(--r)) 0 100%/calc(var(--l)*2) var(--r) repeat-x,
+    linear-gradient(90deg,var(--toldo) 50%,#fff 0) 0 0/calc(var(--l)*2) calc(100% - var(--r) + .5px) repeat-x;
+  filter:drop-shadow(0 5px 0 #0003)}
+.palco{position:relative;max-width:1280px;margin:auto;padding:16px 20px 24px}
+.marca{position:relative;z-index:2;display:flex;align-items:center;gap:12px}
+.logo{width:60px;height:60px;flex:none;border-radius:50%;background:#fff;overflow:hidden}
+.logo img{object-fit:contain}
+h1{font-size:26px;line-height:1}
+.chamada{position:relative;font-family:var(--fonte-titulo),system-ui,sans-serif;font-weight:900;letter-spacing:-.03em;line-height:.84;margin-top:16px;
+  font-size:min(calc((100vw - 40px)/var(--letras)/.6),27vw,17svh)}
+.chamada span{display:block;white-space:nowrap}
+.prato{position:relative;width:min(84vw,44svh,440px);aspect-ratio:1;margin:10px auto 0}
+.disco{position:absolute;inset:0;border-radius:50%;background:var(--toldo);overflow:hidden}
+.prato>img{position:absolute;inset:0;object-fit:contain;transform:scale(.97) rotate(-4deg);filter:drop-shadow(0 18px 12px #0005)}
+.selo{position:absolute;right:-4%;bottom:-3%;width:136px;height:136px;display:grid;place-content:center;justify-items:center;text-align:center;text-decoration:none;color:#1d1512;transform:rotate(8deg);transition:transform .2s}
+.selo:hover{transform:rotate(0) scale(1.06)}
+.selo svg{position:absolute;inset:0;width:100%;height:100%;fill:#fff;filter:drop-shadow(0 4px 0 #0004)}
+.selo span{position:relative;max-width:96px;font-size:14px;font-weight:700;line-height:1.1}
+.selo strong{position:relative;font:900 22px/1.15 var(--fonte-titulo),system-ui,sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.apoio{position:relative;margin-top:18px}
+.descricao{font-size:18px;line-height:1.4;max-width:30em}
+.infos{list-style:none;padding:0;margin-top:14px;display:grid;gap:4px;font-weight:600}
+@media(prefers-reduced-motion:no-preference){
+  .prato>img{animation:cai .6s cubic-bezier(.2,1.3,.4,1) backwards}
+  .selo{animation:carimba .35s .5s cubic-bezier(.2,1.5,.5,1) backwards}
+}
+@keyframes cai{from{transform:translateY(-70%) scale(.97) rotate(8deg)}}
+@keyframes carimba{from{transform:scale(0) rotate(-50deg)}}
+
+/* botões de WhatsApp */
+.zap{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:99px;background:#25d366;color:#05290f;font-weight:800;text-decoration:none;white-space:nowrap;transition:background .15s,transform .15s}
+.zap:hover{background:#3fe27c}
+.zap:active{transform:scale(.97)}
+.zap svg{width:20px;height:20px;flex:none}
+.zap-capa,.zap-nav{display:none}
+.zap-fixo{position:fixed;z-index:20;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));min-height:56px;font-size:18px;box-shadow:0 4px 18px #0006;border:2px solid #05290f}
+
+/* navegação entre categorias */
+.categorias{position:sticky;top:0;z-index:10;background:#fff;display:flex;align-items:center;gap:16px;box-shadow:0 2px 0 #1d151222}
+.trilho{position:relative;flex:1;display:flex;gap:6px;overflow-x:auto;padding:8px 16px;scrollbar-width:none}
+.trilho::-webkit-scrollbar{display:none}
+.trilho a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;text-decoration:none;font-weight:700;transition:background .15s}
+.trilho a:hover{background:#1d151212}
+.trilho a[aria-current]{background:var(--cor);color:var(--texto)}
+
+/* categorias */
+.categoria{position:relative;background:var(--cor);color:var(--texto);padding:56px 16px 44px}
+.categoria::after{content:"";position:absolute;z-index:1;top:calc(100% - .5px);left:0;right:0;height:20px;background:radial-gradient(circle at 50% 0,var(--cor) 19.5px,#0000 20px) 50% 0/40px 20px repeat-x}
+.miolo{max-width:1200px;margin:auto}
+.categoria h2{font-size:clamp(38px,10vw,64px);line-height:1}
+.categoria h2+p{font-size:18px;margin-top:8px;max-width:38em}
+.produtos{display:grid;gap:16px;margin-top:24px}
+
+/* cards */
+.produto{background:#fff;color:#1d1512;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.produto .foto{aspect-ratio:4/3;overflow:hidden;background:#eee}
+.produto .foto img{transition:transform .4s}
+.produto:hover .foto img{transform:scale(.97)}
+.produto .dados{flex:1;display:flex;flex-direction:column;padding:16px}
+.produto h3{font-size:24px;line-height:1.1}
+.produto p{margin-top:6px;color:#594c46}
+.compra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:14px}
+.preco{font:900 26px/1 var(--fonte-titulo),system-ui,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.destaque .foto{aspect-ratio:1}
+.destaque h3{font-size:34px}
+.destaque .preco{font-size:34px}
+
+footer{background:var(--principal);color:var(--principal-texto);padding:64px 20px 110px}
+footer>*{max-width:1200px;margin-inline:auto}
+footer h2{font-size:34px;line-height:1}
+footer .nota{margin-top:18px;font-size:14px;max-width:1200px}
+
+@media(min-width:600px){
+  .produtos{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .produto{grid-column:span 3}
+  .destaque{grid-column:1/-1;display:grid;grid-template-columns:3fr 2fr}
+  .destaque .foto{aspect-ratio:auto;min-height:340px;position:relative}
+  .destaque .foto img{position:absolute;inset:0}
+  .destaque .dados{padding:28px;justify-content:center}
+  .destaque p{font-size:18px}
+  .destaque .compra{margin-top:14px}
+}
+@media(min-width:600px) and (max-width:899.98px){
+  .produto.impar{grid-column:1/-1}
+  .produto.impar:not(.destaque) .foto{aspect-ratio:2}
+  .zap-fixo{left:50%;right:auto;width:380px;margin-left:-190px}
+}
+@media(min-width:900px){
+  .capa{--eixo:72% 56%}
+  .toldo{--l:56px}
+  .palco{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);grid-template-rows:auto auto 1fr;column-gap:24px;padding:20px 40px 24px}
+  .logo{width:76px;height:76px}
+  h1{font-size:34px}
+  .chamada{margin-top:18px;font-size:min(calc(min(100vw - 80px,1200px)*.54/var(--letras)/.6),200px,21svh)}
+  .prato{grid-area:1/2/4/3;align-self:center;width:min(100%,74svh,600px);margin:0 auto}
+  .selo{width:184px;height:184px;right:-3%;bottom:0}
+  .selo span{font-size:17px;max-width:130px}
+  .selo strong{font-size:31px}
+  .apoio{margin-top:22px}
+  .capa .infos{display:flex;flex-wrap:wrap;gap:4px 24px}
+  .descricao{font-size:19px}
+  .zap-capa{display:inline-flex;margin-top:20px;min-height:56px;padding:0 26px;font-size:18px}
+  .zap-nav{display:inline-flex}
+  .zap-fixo{display:none}
+  .categorias{padding-inline:max(24px,calc((100vw - 1200px)/2))}
+  .trilho{padding-inline:0}
+  .categoria{padding:84px 40px 64px}
+  .produtos{gap:22px;margin-top:32px}
+  .produto{grid-column:span 2}
+  .produto.meia{grid-column:span 3}
+  .produto.meia .foto{aspect-ratio:16/9}
+  .destaque{grid-column:1/-1}
+  .destaque .foto{min-height:460px}
+  .destaque .dados{padding:44px}
+  .destaque h3,.destaque .preco{font-size:46px}
+  footer{padding:72px 40px 56px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+</style>
+</head>
+<body>
+<p class="demo">Demonstração: restaurante, produtos e preços fictícios.</p>
+<header class="capa" id="inicio">
+  <div class="toldo"></div>
+  <div class="palco">
+    <div class="marca"><div class="logo"><img src="logo.svg" alt="Logo Sabiá Lanches"></div><h1>Sabiá Lanches</h1></div>
+    <p class="chamada"><span>Vem com</span> <span>fome.</span></p>
+    <div class="prato"><div class="disco"></div><img src="fotos/recorte.webp" alt="Hambúrguer com queijo, alface, tomate e cebola roxa" fetchpriority="high"><a class="selo" href="https://wa.me/5541987965404?text=Ol%C3%A1%2C%20Sabi%C3%A1%20Lanches!%20Vi%20o%20card%C3%A1pio%20digital%20e%20quero%20pedir%3A%0A%0A*X-Salada*%20(R%24%2027%2C90)%0A%0A(Teste%20feito%20no%20card%C3%A1pio%20de%20demonstra%C3%A7%C3%A3o)" target="_blank" rel="noopener" aria-label="Pedir X-Salada por R$ 27,90 pelo WhatsApp"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="100.0,50.0 92.3,57.5 97.0,67.1 87.2,71.5 88.3,82.1 77.6,82.9 75.0,93.3 64.7,90.4 58.7,99.2 50.0,93.0 41.3,99.2 35.3,90.4 25.0,93.3 22.4,82.9 11.7,82.1 12.8,71.5 3.0,67.1 7.7,57.5 0.0,50.0 7.7,42.5 3.0,32.9 12.8,28.5 11.7,17.9 22.4,17.1 25.0,6.7 35.3,9.6 41.3,0.8 50.0,7.0 58.7,0.8 64.7,9.6 75.0,6.7 77.6,17.1 88.3,17.9 87.2,28.5 97.0,32.9 92.3,42.5"/></svg><span>X-Salada</span><strong>R$ 27,90</strong></a></div>
+    <div class="apoio">
+      <p class="descricao">Hambúrguer alto, porção para dividir e suco feito na hora. Lanchonete de bairro, do almoço ao fim da noite.</p>
+      <a class="zap zap-capa" href="https://wa.me/5541987965404?text=Ol%C3%A1%2C%20Sabi%C3%A1%20Lanches!%20Vi%20o%20card%C3%A1pio%20digital%20e%20quero%20fazer%20um%20pedido.%0A%0A(Teste%20feito%20no%20card%C3%A1pio%20de%20demonstra%C3%A7%C3%A3o)" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300a.5.5 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200c0 1.300.900 2.500 1.100 2.700s1.900 2.900 4.500 4c1.700.7 2.300.8 3.100.6.500 0 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.3-.2-.5-.300Z"/></svg>Pedir pelo WhatsApp</a>
+      <ul class="infos"><li>Terça a domingo, das 11h às 23h</li><li>Rua das Laranjeiras, 100, Bairro Modelo</li></ul>
+    </div>
+  </div>
+</header>
+<nav class="categorias" aria-label="Categorias do cardápio">
+  <div class="trilho"><a href="#hamburgueres" style="--cor:#D93420;--texto:#ffffff">Hambúrgueres</a><a href="#lanches" style="--cor:#0E7A57;--texto:#ffffff">Lanches</a><a href="#porcoes" style="--cor:#FFC629;--texto:#1d1512">Porções</a><a href="#bebidas" style="--cor:#2446D8;--texto:#ffffff">Bebidas</a><a href="#sobremesas" style="--cor:#FF9DC1;--texto:#1d1512">Sobremesas</a></div>
+  <a class="zap zap-nav" href="https://wa.me/5541987965404?text=Ol%C3%A1%2C%20Sabi%C3%A1%20Lanches!%20Vi%20o%20card%C3%A1pio%20digital%20e%20quero%20fazer%20um%20pedido.%0A%0A(Teste%20feito%20no%20card%C3%A1pio%20de%20demonstra%C3%A7%C3%A3o)" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300a.5.5 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200c0 1.300.900 2.500 1.100 2.700s1.900 2.900 4.500 4c1.700.7 2.300.8 3.100.6.500 0 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.3-.2-.5-.300Z"/></svg>Pedir pelo WhatsApp</a>
+</nav>
+<main>
+<section class="categoria" id="hamburgueres" style="--cor:#D93420;--texto:#ffffff"><div class="miolo">
+  <h2>Hambúrgueres</h2><p>Carne moída no dia, pão macio e molho da casa.</p>
+  <div class="produtos">
+    <article class="produto destaque">
+      <div class="foto"><img src="fotos/x-sabia.jpg" alt="X-Sabiá" loading="lazy"></div>
+      <div class="dados">
+        <h3>X-Sabiá</h3>
+        <p>Três carnes, cheddar em todas as camadas, cebola roxa, picles e molho da casa no pão brioche.</p>
+        <div class="compra"><span class="preco">R$ 42,90</span>
+        <a class="zap" href="https://wa.me/5541987965404?text=Ol%C3%A1%2C%20Sabi%C3%A1%20Lanches!%20Vi%20o%20card%C3%A1pio%20digital%20e%20quero%20pedir%3A%0A%0A*X-Sabi%C3%A1*%20(R%24%2042%2C90)%0A%0A(Teste%20feito%20no%20card%C3%A1pio%20de%20demonstra%C3%A7%C3%A3o)" target="_blank" rel="noopener" aria-label="Pedir X-Sabiá pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300a.5.5 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200c0 1.300.900 2.500 1.100 2.700s1.900 2.900 4.500 4c1.700.7 2.300.8 3.100.6.500 0 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.3-.2-.5-.300Z"/></svg>Pedir</a></div>
+      </div>
+    </article>
+    <article class="produto">
+      <div class="foto"><img src="fotos/smash.jpg" alt="Smash duplo" loading="lazy"></div>
+      <div class="dados">
+        <h3>Smash duplo</h3>
+        <p>Duas carnes prensadas, queijo, picles, tomate, cebola e molho rosé.</p>
+        <div class="compra"><span class="preco">R$ 32,90</span>
+        <a class="zap" href="https://wa.me/5541987965404?text=Ol%C3%A1%2C%20Sabi%C3%A1%20Lanches!%20Vi%20o%20card%C3%A1pio%20digital%20e%20quero%20pedir%3A%0A%0A*Smash%20duplo*%20(R%24%2032%2C90)%0A%0A(Teste%20feito%20no%20card%C3%A1pio%20de%20demonstra%C3%A7%C3%A3o)" target="_blank" rel="noopener" aria-label="Pedir Smash duplo pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300a.5.5 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200c0 1.300.900 2.500 1.100 2.700s1.900 2.900 4.500 4c1.700.7 2.300.8 3.100.6.500 0 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.3-.2-.5-.300Z"/></svg>Pedir</a></div>
+      </div>
+    </article>
+    <article class="produto">
+      <div class="foto"><img src="fotos/x-bacon.jpg" alt="X-Bacon" loading="lazy"></div>
+      <div class="dados">
+        <h3>X-Bacon</h3>
+        <p>Carne de 160 g, queijo, bacon, tomate, cebola e alface crocante.</p>
+        <div class="compra"><span class="preco">R$ 34,90</span>
+        <a class="zap" href="https://wa.me/5541987965404?text=Ol%C3%A1%2C%20Sabi%C3%A1%20Lanches!%20Vi%20o%20card%C3%A1pio%20digital%20e%20quero%20pedir%3A%0A%0A*X-Bacon*%20(R%24%2034%2C90)%0A%0A(Teste%20feito%20no%20card%C3%A1pio%20de%20demonstra%C3%A7%C3%A3o)" target="_blank" rel="noopener" aria-label="Pedir X-Bacon pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300a.5.5 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200c0 1.300.900 2.500 1.100 2.700s1.900 2.900 4.500 4c1.700.7 2.300.8 3.100.6.500 0 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.3-.2-.5-.300Z"/></svg>Pedir</a></div>
+      </div>
+    </article>
+    <article class="produto impar">
+      <div class="foto"><img src="fotos/x-salada.jpg" alt="X-Salada" loading="lazy"></div>
+      <div class="dados">
+        <h3>X-Salada</h3>
+        <p>Carne de 160 g, queijo, alface, tomate, cebola roxa e maionese no pão macio.</p>
+        <div class="compra"><span class="preco">R$ 27,90</span>
+        <a class="zap" href="https://wa.me/5541987965404?text=Ol%C3%A1%2C%20Sabi%C3%A1%20Lanches!%20Vi%20o%20card%C3%A1pio%20digital%20e%20quero%20pedir%3A%0A%0A*X-Salada*%20(R%24%2027%2C90)%0A%0A(Teste%20feito%20no%20card%C3%A1pio%20de%20demonstra%C3%A7%C3%A3o)" target="_blank" rel="noopener" aria-label="Pedir X-Salada pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300a.5.5 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200c0 1.300.900 2.500 1.100 2.700s1.900 2.900 4.500 4c1.700.7 2.300.8 3.100.6.500 0 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.3-.2-.5-.300Z"/></svg>Pedir</a></div>
+      </div>
+    </article>
+  </div></div></section>
+<section class="categoria" id="lanches" style="--cor:#0E7A57;--texto:#ffffff"><div class="miolo">
+  <h2>Lanches</h2><p>Para quem quer algo mais leve.</p>
+  <div class="produtos">
+    <article class="produto">
+      <div class="foto"><img src="fotos/wrap.jpg" alt="Wrap de frango" loading="lazy"></div>
+      <div class="dados">
+        <h3>Wrap de frango</h3>
+        <p>Frango desfiado, repolho roxo, coentro e molho cremoso na tortilha.</p>
+        <div class="compra"><span class="preco">R$ 24,90</span>
+        <a class="zap" href="https://wa.me/5541987965404?text=Ol%C3%A1%2C%20Sabi%C3%A1%20Lanches!%20Vi%20o%20card%C3%A1pio%20digital%20e%20quero%20pedir%3A%0A%0A*Wrap%20de%20frango*%20(R%24%2024%2C90)%0A%0A(Teste%20feito%20no%20card%C3%A1pio%20de%20demonstra%C3%A7%C3%A3o)" target="_blank" rel="noopener" aria-label="Pedir Wrap de frango pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300a.5.5 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200c0 1.300.900 2.500 1.100 2.700s1.900 2.900 4.500 4c1.700.7 2.300.8 3.100.6.500 0 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.3-.2-.5-.300Z"/></svg>Pedir</a></div>
+      </div>
+    </article>
+    <article class="produto">
+      <div class="foto"><img src="fotos/baguete.jpg" alt="Baguete da casa" loading="lazy"></div>
+      <div class="dados">
+        <h3>Baguete da casa</h3>
+        <p>Baguete com gergelim, queijo, tomate e folhas verdes.</p>
+        <div class="compra"><span class="preco">R$ 22,90</span>
+        <a class="zap" href="https://wa.me/5541987965404?text=Ol%C3%A1%2C%20Sabi%C3%A1%20Lanches!%20Vi%20o%20card%C3%A1pio%20digital%20e%20quero%20pedir%3A%0A%0A*Baguete%20da%20casa*%20(R%24%2022%2C90)%0A%0A(Teste%20feito%20no%20card%C3%A1pio%20de%20demonstra%C3%A7%C3%A3o)" target="_blank" rel="noopener" aria-label="Pedir Baguete da casa pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300a.5.5 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200c0 1.300.900 2.500 1.100 2.700s1.900 2.900 4.500 4c1.700.7 2.300.8 3.100.6.500 0 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.3-.2-.5-.300Z"/></svg>Pedir</a></div>
+      </div>
+    </article>
+    <article class="produto impar">
+      <div class="foto"><img src="fotos/misto.jpg" alt="Misto na chapa" loading="lazy"></div>
+      <div class="dados">
+        <h3>Misto na chapa</h3>
+        <p>Presunto e queijo derretido no pão tostado, com três molhos.</p>
+        <div class="compra"><span class="preco">R$ 16,90</span>
+        <a class="zap" href="https://wa.me/5541987965404?text=Ol%C3%A1%2C%20Sabi%C3%A1%20Lanches!%20Vi%20o%20card%C3%A1pio%20digital%20e%20quero%20pedir%3A%0A%0A*Misto%20na%20chapa*%20(R%24%2016%2C90)%0A%0A(Teste%20feito%20no%20card%C3%A1pio%20de%20demonstra%C3%A7%C3%A3o)" target="_blank" rel="noopener" aria-label="Pedir Misto na chapa pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300a.5.5 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200c0 1.300.900 2.500 1.100 2.700s1.900 2.900 4.500 4c1.700.7 2.300.8 3.100.6.500 0 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.3-.2-.5-.300Z"/></svg>Pedir</a></div>
+      </div>
+    </article>
+  </div></div></section>
+<section class="categoria" id="porcoes" style="--cor:#FFC629;--texto:#1d1512"><div class="miolo">
+  <h2>Porções</h2><p>Servem de duas a três pessoas.</p>
+  <div class="produtos">
+    <article class="produto meia">
+      <div class="foto"><img src="fotos/batata.jpg" alt="Batata com queijo" loading="lazy"></div>
+      <div class="dados">
+        <h3>Batata com queijo</h3>
+        <p>Batata frita sequinha com queijo ralado e salsinha.</p>
+        <div class="compra"><span class="preco">R$ 29,90</span>
+        <a class="zap" href="https://wa.me/5541987965404?text=Ol%C3%A1%2C%20Sabi%C3%A1%20Lanches!%20Vi%20o%20card%C3%A1pio%20digital%20e%20quero%20pedir%3A%0A%0A*Batata%20com%20queijo*%20(R%24%2029%2C90)%0A%0A(Teste%20feito%20no%20card%C3%A1pio%20de%20demonstra%C3%A7%C3%A3o)" target="_blank" rel="noopener" aria-label="Pedir Batata com queijo pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300a.5.5 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200c0 1.300.900 2.500 1.100 2.700s1.900 2.900 4.500 4c1.700.7 2.300.8 3.100.6.500 0 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.3-.2-.5-.300Z"/></svg>Pedir</a></div>
+      </div>
+    </article>
+    <article class="produto meia">
+      <div class="foto"><img src="fotos/aneis.jpg" alt="Anéis de cebola" loading="lazy"></div>
+      <div class="dados">
+        <h3>Anéis de cebola</h3>
+        <p>Cebola empanada e frita na hora, bem crocante.</p>
+        <div class="compra"><span class="preco">R$ 26,90</span>
+        <a class="zap" href="https://wa.me/5541987965404?text=Ol%C3%A1%2C%20Sabi%C3%A1%20Lanches!%20Vi%20o%20card%C3%A1pio%20digital%20e%20quero%20pedir%3A%0A%0A*An%C3%A9is%20de%20cebola*%20(R%24%2026%2C90)%0A%0A(Teste%20feito%20no%20card%C3%A1pio%20de%20demonstra%C3%A7%C3%A3o)" target="_blank" rel="noopener" aria-label="Pedir Anéis de cebola pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300a.5.5 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200c0 1.300.900 2.500 1.100 2.700s1.900 2.900 4.500 4c1.700.7 2.300.8 3.100.6.500 0 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.3-.2-.5-.300Z"/></svg>Pedir</a></div>
+      </div>
+    </article>
+    <article class="produto meia">
+      <div class="foto"><img src="fotos/iscas.jpg" alt="Iscas de frango" loading="lazy"></div>
+      <div class="dados">
+        <h3>Iscas de frango</h3>
+        <p>Tiras de frango empanadas com molho da casa.</p>
+        <div class="compra"><span class="preco">R$ 36,90</span>
+        <a class="zap" href="https://wa.me/5541987965404?text=Ol%C3%A1%2C%20Sabi%C3%A1%20Lanches!%20Vi%20o%20card%C3%A1pio%20digital%20e%20quero%20pedir%3A%0A%0A*Iscas%20de%20frango*%20(R%24%2036%2C90)%0A%0A(Teste%20feito%20no%20card%C3%A1pio%20de%20demonstra%C3%A7%C3%A3o)" target="_blank" rel="noopener" aria-label="Pedir Iscas de frango pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300a.5.5 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200c0 1.300.900 2.500 1.100 2.700s1.900 2.900 4.500 4c1.700.7 2.300.8 3.100.6.500 0 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.3-.2-.5-.300Z"/></svg>Pedir</a></div>
+      </div>
+    </article>
+    <article class="produto meia">
+      <div class="foto"><img src="fotos/asinhas.jpg" alt="Asinhas picantes" loading="lazy"></div>
+      <div class="dados">
+        <h3>Asinhas picantes</h3>
+        <p>Asinhas glaceadas no molho de pimenta, com molho de queijo.</p>
+        <div class="compra"><span class="preco">R$ 38,90</span>
+        <a class="zap" href="https://wa.me/5541987965404?text=Ol%C3%A1%2C%20Sabi%C3%A1%20Lanches!%20Vi%20o%20card%C3%A1pio%20digital%20e%20quero%20pedir%3A%0A%0A*Asinhas%20picantes*%20(R%24%2038%2C90)%0A%0A(Teste%20feito%20no%20card%C3%A1pio%20de%20demonstra%C3%A7%C3%A3o)" target="_blank" rel="noopener" aria-label="Pedir Asinhas picantes pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300a.5.5 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200c0 1.300.900 2.500 1.100 2.700s1.900 2.900 4.500 4c1.700.7 2.300.8 3.100.6.500 0 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.3-.2-.5-.300Z"/></svg>Pedir</a></div>
+      </div>
+    </article>
+  </div></div></section>
+<section class="categoria" id="bebidas" style="--cor:#2446D8;--texto:#ffffff"><div class="miolo">
+  <h2>Bebidas</h2><p>Tudo natural e bem gelado.</p>
+  <div class="produtos">
+    <article class="produto">
+      <div class="foto"><img src="fotos/laranja.jpg" alt="Suco de laranja" loading="lazy"></div>
+      <div class="dados">
+        <h3>Suco de laranja</h3>
+        <p>Laranja espremida na hora, sem açúcar. Garrafa de 500 ml.</p>
+        <div class="compra"><span class="preco">R$ 12,90</span>
+        <a class="zap" href="https://wa.me/5541987965404?text=Ol%C3%A1%2C%20Sabi%C3%A1%20Lanches!%20Vi%20o%20card%C3%A1pio%20digital%20e%20quero%20pedir%3A%0A%0A*Suco%20de%20laranja*%20(R%24%2012%2C90)%0A%0A(Teste%20feito%20no%20card%C3%A1pio%20de%20demonstra%C3%A7%C3%A3o)" target="_blank" rel="noopener" aria-label="Pedir Suco de laranja pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300a.5.5 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200c0 1.300.900 2.500 1.100 2.700s1.900 2.900 4.500 4c1.700.7 2.300.8 3.100.6.500 0 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.3-.2-.5-.300Z"/></svg>Pedir</a></div>
+      </div>
+    </article>
+    <article class="produto">
+      <div class="foto"><img src="fotos/limonada.jpg" alt="Limonada com hortelã" loading="lazy"></div>
+      <div class="dados">
+        <h3>Limonada com hortelã</h3>
+        <p>Limão, água com gás, hortelã fresca e muito gelo. 400 ml.</p>
+        <div class="compra"><span class="preco">R$ 11,90</span>
+        <a class="zap" href="https://wa.me/5541987965404?text=Ol%C3%A1%2C%20Sabi%C3%A1%20Lanches!%20Vi%20o%20card%C3%A1pio%20digital%20e%20quero%20pedir%3A%0A%0A*Limonada%20com%20hortel%C3%A3*%20(R%24%2011%2C90)%0A%0A(Teste%20feito%20no%20card%C3%A1pio%20de%20demonstra%C3%A7%C3%A3o)" target="_blank" rel="noopener" aria-label="Pedir Limonada com hortelã pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300a.5.5 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200c0 1.300.900 2.500 1.100 2.700s1.900 2.900 4.500 4c1.700.7 2.300.8 3.100.6.500 0 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.3-.2-.5-.300Z"/></svg>Pedir</a></div>
+      </div>
+    </article>
+    <article class="produto impar">
+      <div class="foto"><img src="fotos/vitamina.jpg" alt="Vitamina de frutas vermelhas" loading="lazy"></div>
+      <div class="dados">
+        <h3>Vitamina de frutas vermelhas</h3>
+        <p>Morango, mirtilo e iogurte batidos. 400 ml.</p>
+        <div class="compra"><span class="preco">R$ 16,90</span>
+        <a class="zap" href="https://wa.me/5541987965404?text=Ol%C3%A1%2C%20Sabi%C3%A1%20Lanches!%20Vi%20o%20card%C3%A1pio%20digital%20e%20quero%20pedir%3A%0A%0A*Vitamina%20de%20frutas%20vermelhas*%20(R%24%2016%2C90)%0A%0A(Teste%20feito%20no%20card%C3%A1pio%20de%20demonstra%C3%A7%C3%A3o)" target="_blank" rel="noopener" aria-label="Pedir Vitamina de frutas vermelhas pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300a.5.5 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200c0 1.300.900 2.500 1.100 2.700s1.900 2.900 4.500 4c1.700.7 2.300.8 3.100.6.500 0 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.3-.2-.5-.300Z"/></svg>Pedir</a></div>
+      </div>
+    </article>
+  </div></div></section>
+<section class="categoria" id="sobremesas" style="--cor:#FF9DC1;--texto:#1d1512"><div class="miolo">
+  <h2>Sobremesas</h2><p>Sempre cabe mais um pouquinho.</p>
+  <div class="produtos">
+    <article class="produto meia">
+      <div class="foto"><img src="fotos/milkshake.jpg" alt="Milk-shake de chocolate" loading="lazy"></div>
+      <div class="dados">
+        <h3>Milk-shake de chocolate</h3>
+        <p>Sorvete de chocolate batido, chantili, calda e biscoito. 400 ml.</p>
+        <div class="compra"><span class="preco">R$ 21,90</span>
+        <a class="zap" href="https://wa.me/5541987965404?text=Ol%C3%A1%2C%20Sabi%C3%A1%20Lanches!%20Vi%20o%20card%C3%A1pio%20digital%20e%20quero%20pedir%3A%0A%0A*Milk-shake%20de%20chocolate*%20(R%24%2021%2C90)%0A%0A(Teste%20feito%20no%20card%C3%A1pio%20de%20demonstra%C3%A7%C3%A3o)" target="_blank" rel="noopener" aria-label="Pedir Milk-shake de chocolate pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300a.5.5 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200c0 1.300.900 2.500 1.100 2.700s1.900 2.900 4.500 4c1.700.7 2.300.8 3.100.6.500 0 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.3-.2-.5-.300Z"/></svg>Pedir</a></div>
+      </div>
+    </article>
+    <article class="produto meia">
+      <div class="foto"><img src="fotos/taca.jpg" alt="Taça Sabiá" loading="lazy"></div>
+      <div class="dados">
+        <h3>Taça Sabiá</h3>
+        <p>Camadas de creme, mousse e biscoito de chocolate, com calda quente.</p>
+        <div class="compra"><span class="preco">R$ 23,90</span>
+        <a class="zap" href="https://wa.me/5541987965404?text=Ol%C3%A1%2C%20Sabi%C3%A1%20Lanches!%20Vi%20o%20card%C3%A1pio%20digital%20e%20quero%20pedir%3A%0A%0A*Ta%C3%A7a%20Sabi%C3%A1*%20(R%24%2023%2C90)%0A%0A(Teste%20feito%20no%20card%C3%A1pio%20de%20demonstra%C3%A7%C3%A3o)" target="_blank" rel="noopener" aria-label="Pedir Taça Sabiá pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300a.5.5 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200c0 1.300.900 2.500 1.100 2.700s1.900 2.900 4.500 4c1.700.7 2.300.8 3.100.6.500 0 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.3-.2-.5-.300Z"/></svg>Pedir</a></div>
+      </div>
+    </article>
+    <article class="produto meia">
+      <div class="foto"><img src="fotos/brownie.jpg" alt="Brownie com calda" loading="lazy"></div>
+      <div class="dados">
+        <h3>Brownie com calda</h3>
+        <p>Dois pedaços de brownie úmido com calda de chocolate.</p>
+        <div class="compra"><span class="preco">R$ 17,90</span>
+        <a class="zap" href="https://wa.me/5541987965404?text=Ol%C3%A1%2C%20Sabi%C3%A1%20Lanches!%20Vi%20o%20card%C3%A1pio%20digital%20e%20quero%20pedir%3A%0A%0A*Brownie%20com%20calda*%20(R%24%2017%2C90)%0A%0A(Teste%20feito%20no%20card%C3%A1pio%20de%20demonstra%C3%A7%C3%A3o)" target="_blank" rel="noopener" aria-label="Pedir Brownie com calda pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300a.5.5 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200c0 1.300.900 2.500 1.100 2.700s1.900 2.900 4.500 4c1.700.7 2.300.8 3.100.6.500 0 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.3-.2-.5-.300Z"/></svg>Pedir</a></div>
+      </div>
+    </article>
+    <article class="produto meia">
+      <div class="foto"><img src="fotos/bolo.jpg" alt="Bolo de chocolate" loading="lazy"></div>
+      <div class="dados">
+        <h3>Bolo de chocolate</h3>
+        <p>Fatia do bolo com cobertura de ganache e brigadeiro.</p>
+        <div class="compra"><span class="preco">R$ 15,90</span>
+        <a class="zap" href="https://wa.me/5541987965404?text=Ol%C3%A1%2C%20Sabi%C3%A1%20Lanches!%20Vi%20o%20card%C3%A1pio%20digital%20e%20quero%20pedir%3A%0A%0A*Bolo%20de%20chocolate*%20(R%24%2015%2C90)%0A%0A(Teste%20feito%20no%20card%C3%A1pio%20de%20demonstra%C3%A7%C3%A3o)" target="_blank" rel="noopener" aria-label="Pedir Bolo de chocolate pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300a.5.5 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200c0 1.300.900 2.500 1.100 2.700s1.900 2.900 4.500 4c1.700.7 2.300.8 3.100.6.500 0 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.3-.2-.5-.300Z"/></svg>Pedir</a></div>
+      </div>
+    </article>
+  </div></div></section>
+</main>
+<footer>
+  <h2>Sabiá Lanches</h2>
+  <ul class="infos"><li>Terça a domingo, das 11h às 23h</li><li>Rua das Laranjeiras, 100, Bairro Modelo</li></ul>
+  <p class="nota">Este é um cardápio de demonstração. O restaurante não existe, os dados são fictícios e as fotos são ilustrativas (Unsplash).</p>
+</footer>
+<a class="zap zap-fixo" href="https://wa.me/5541987965404?text=Ol%C3%A1%2C%20Sabi%C3%A1%20Lanches!%20Vi%20o%20card%C3%A1pio%20digital%20e%20quero%20fazer%20um%20pedido.%0A%0A(Teste%20feito%20no%20card%C3%A1pio%20de%20demonstra%C3%A7%C3%A3o)" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300a.5.5 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200c0 1.300.900 2.500 1.100 2.700s1.900 2.900 4.500 4c1.700.7 2.300.8 3.100.6.500 0 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.3-.2-.5-.300Z"/></svg>Pedir pelo WhatsApp</a>
+<script>
+// Marca na barra a categoria que está na tela. Sem JS, a página e os links seguem funcionando.
+{
+  const trilho = document.querySelector('.trilho');
+  const links = [...trilho.querySelectorAll('a')];
+  const secoes = links.map(a => document.getElementById(a.hash.slice(1)));
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let atual = -1;
+  const marcar = () => {
+    let i = secoes.findLastIndex(s => s.getBoundingClientRect().top <= 140);
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) i = secoes.length - 1;
+    if (i === atual) return;
+    atual = i;
+    links.forEach((a, n) => n === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    const a = links[Math.max(i, 0)];
+    trilho.scrollTo({ left: a.offsetLeft - (trilho.clientWidth - a.offsetWidth) / 2, behavior: calmo ? 'auto' : 'smooth' });
+  };
+  let pedido = 0;
+  addEventListener('scroll', () => { cancelAnimationFrame(pedido); pedido = requestAnimationFrame(marcar); }, { passive: true });
+  addEventListener('resize', marcar);
+  marcar();
+}
+
+</script>
+</body>
+</html>

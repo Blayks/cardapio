@@ -1,0 +1,50 @@
+{
+  "demonstracao": true,
+  "nome": "Forno Aurora",
+  "descricao": "Pizza de massa fina, borda alta e fermentação lenta, assada no forno a lenha.",
+  "whatsapp": "5541987965404",
+  "horario": "Todos os dias, das 18h às 23h30",
+  "endereco": "Avenida do Sol, 200, Bairro Modelo",
+  "visual": {
+    "logo": "logo.svg",
+    "chamada": ["Borda", "que estala."],
+    "recorte": "fotos/recorte.webp",
+    "produto_capa": "Margherita",
+    "capa": "fotos/capa.jpg",
+    "capa_alt": "Pizza margherita com manjericão fresco",
+    "cor_principal": "#4A1640",
+    "cor_toldo": "#F2581B",
+    "fonte_titulo": "Outfit",
+    "fonte_texto": "Outfit"
+  },
+  "categorias": [
+    {
+      "nome": "Pizzas",
+      "descricao": "Todas com oito fatias.",
+      "cor": "#F9A21A",
+      "produtos": [
+        { "nome": "Margherita", "descricao": "Molho de tomate, muçarela, manjericão fresco e azeite.", "preco": 59.9, "imagem": "fotos/margherita.jpg", "destaque": true },
+        { "nome": "Pepperoni", "descricao": "Muçarela e muito pepperoni sobre molho de tomate.", "preco": 67.9, "imagem": "fotos/pepperoni.jpg" },
+        { "nome": "Frango da casa", "descricao": "Frango, cebola roxa, queijo derretido e coentro.", "preco": 64.9, "imagem": "fotos/frango.jpg" },
+        { "nome": "Espinafre com queijo de cabra", "descricao": "Folhas de espinafre e queijo de cabra sobre molho de tomate.", "preco": 69.9, "imagem": "fotos/espinafre.jpg" },
+        { "nome": "Quatro queijos", "descricao": "Muçarela, provolone, parmesão e gorgonzola gratinados.", "preco": 66.9, "imagem": "fotos/queijos.jpg" }
+      ]
+    },
+    {
+      "nome": "Sobremesas",
+      "cor": "#C8205A",
+      "produtos": [
+        { "nome": "Tiramisù", "descricao": "Biscoito no café, creme de mascarpone e cacau.", "preco": 24.9, "imagem": "fotos/tiramisu.jpg" },
+        { "nome": "Sorvete com caramelo", "descricao": "Sorvete de creme, calda de caramelo e canudo de wafer.", "preco": 21.9, "imagem": "fotos/sorvete.jpg" }
+      ]
+    },
+    {
+      "nome": "Bebidas",
+      "cor": "#14684A",
+      "produtos": [
+        { "nome": "Limonada com hortelã", "descricao": "Limão, água com gás, hortelã e gelo. 400 ml.", "preco": 12.9, "imagem": "fotos/limonada.jpg" },
+        { "nome": "Suco de laranja", "descricao": "Espremido na hora, sem açúcar. Garrafa de 500 ml.", "preco": 13.9, "imagem": "fotos/laranja.jpg" }
+      ]
+    }
+  ]
+}

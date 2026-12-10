@@ -1,0 +1,75 @@
+{
+  "demonstracao": true,
+  "nome": "Sabiá Lanches",
+  "descricao": "Hambúrguer alto, porção para dividir e suco feito na hora. Lanchonete de bairro, do almoço ao fim da noite.",
+  "whatsapp": "5541987965404",
+  "horario": "Terça a domingo, das 11h às 23h",
+  "endereco": "Rua das Laranjeiras, 100, Bairro Modelo",
+  "visual": {
+    "logo": "logo.svg",
+    "chamada": ["Vem com", "fome."],
+    "recorte": "fotos/recorte.webp",
+    "produto_capa": "X-Salada",
+    "capa": "fotos/capa.jpg",
+    "capa_alt": "Hambúrguer com queijo, alface, tomate e cebola roxa",
+    "cor_principal": "#FFC629",
+    "cor_toldo": "#E23A24",
+    "fonte_titulo": "Gabarito",
+    "fonte_texto": "Figtree"
+  },
+  "categorias": [
+    {
+      "nome": "Hambúrgueres",
+      "descricao": "Carne moída no dia, pão macio e molho da casa.",
+      "cor": "#D93420",
+      "produtos": [
+        { "nome": "X-Sabiá", "descricao": "Três carnes, cheddar em todas as camadas, cebola roxa, picles e molho da casa no pão brioche.", "preco": 42.9, "imagem": "fotos/x-sabia.jpg", "destaque": true },
+        { "nome": "Smash duplo", "descricao": "Duas carnes prensadas, queijo, picles, tomate, cebola e molho rosé.", "preco": 32.9, "imagem": "fotos/smash.jpg" },
+        { "nome": "X-Bacon", "descricao": "Carne de 160 g, queijo, bacon, tomate, cebola e alface crocante.", "preco": 34.9, "imagem": "fotos/x-bacon.jpg" },
+        { "nome": "X-Salada", "descricao": "Carne de 160 g, queijo, alface, tomate, cebola roxa e maionese no pão macio.", "preco": 27.9, "imagem": "fotos/x-salada.jpg" }
+      ]
+    },
+    {
+      "nome": "Lanches",
+      "descricao": "Para quem quer algo mais leve.",
+      "cor": "#0E7A57",
+      "produtos": [
+        { "nome": "Wrap de frango", "descricao": "Frango desfiado, repolho roxo, coentro e molho cremoso na tortilha.", "preco": 24.9, "imagem": "fotos/wrap.jpg" },
+        { "nome": "Baguete da casa", "descricao": "Baguete com gergelim, queijo, tomate e folhas verdes.", "preco": 22.9, "imagem": "fotos/baguete.jpg" },
+        { "nome": "Misto na chapa", "descricao": "Presunto e queijo derretido no pão tostado, com três molhos.", "preco": 16.9, "imagem": "fotos/misto.jpg" }
+      ]
+    },
+    {
+      "nome": "Porções",
+      "descricao": "Servem de duas a três pessoas.",
+      "cor": "#FFC629",
+      "produtos": [
+        { "nome": "Batata com queijo", "descricao": "Batata frita sequinha com queijo ralado e salsinha.", "preco": 29.9, "imagem": "fotos/batata.jpg" },
+        { "nome": "Anéis de cebola", "descricao": "Cebola empanada e frita na hora, bem crocante.", "preco": 26.9, "imagem": "fotos/aneis.jpg" },
+        { "nome": "Iscas de frango", "descricao": "Tiras de frango empanadas com molho da casa.", "preco": 36.9, "imagem": "fotos/iscas.jpg" },
+        { "nome": "Asinhas picantes", "descricao": "Asinhas glaceadas no molho de pimenta, com molho de queijo.", "preco": 38.9, "imagem": "fotos/asinhas.jpg" }
+      ]
+    },
+    {
+      "nome": "Bebidas",
+      "descricao": "Tudo natural e bem gelado.",
+      "cor": "#2446D8",
+      "produtos": [
+        { "nome": "Suco de laranja", "descricao": "Laranja espremida na hora, sem açúcar. Garrafa de 500 ml.", "preco": 12.9, "imagem": "fotos/laranja.jpg" },
+        { "nome": "Limonada com hortelã", "descricao": "Limão, água com gás, hortelã fresca e muito gelo. 400 ml.", "preco": 11.9, "imagem": "fotos/limonada.jpg" },
+        { "nome": "Vitamina de frutas vermelhas", "descricao": "Morango, mirtilo e iogurte batidos. 400 ml.", "preco": 16.9, "imagem": "fotos/vitamina.jpg" }
+      ]
+    },
+    {
+      "nome": "Sobremesas",
+      "descricao": "Sempre cabe mais um pouquinho.",
+      "cor": "#FF9DC1",
+      "produtos": [
+        { "nome": "Milk-shake de chocolate", "descricao": "Sorvete de chocolate batido, chantili, calda e biscoito. 400 ml.", "preco": 21.9, "imagem": "fotos/milkshake.jpg" },
+        { "nome": "Taça Sabiá", "descricao": "Camadas de creme, mousse e biscoito de chocolate, com calda quente.", "preco": 23.9, "imagem": "fotos/taca.jpg" },
+        { "nome": "Brownie com calda", "descricao": "Dois pedaços de brownie úmido com calda de chocolate.", "preco": 17.9, "imagem": "fotos/brownie.jpg" },
+        { "nome": "Bolo de chocolate", "descricao": "Fatia do bolo com cobertura de ganache e brigadeiro.", "preco": 15.9, "imagem": "fotos/bolo.jpg" }
+      ]
+    }
+  ]
+}

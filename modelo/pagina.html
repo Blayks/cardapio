@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{titulo}}</title>
+<meta name="description" content="{{descricao}}">
+<meta name="theme-color" content="{{corPrincipal}}">
+{{robots}}
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="{{titulo}}">
+<meta property="og:description" content="{{descricao}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="{{urlCapa}}">
+{{favicon}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{{urlFontes}}">
+<style>
+:root{{{variaveis}}}
+{{css}}
+</style>
+</head>
+<body>
+{{avisoDemo}}
+<header class="capa" id="inicio">
+  <div class="toldo"></div>
+  <div class="palco">
+    <div class="marca">{{logo}}<h1>{{nome}}</h1></div>
+    <p class="chamada">{{chamada}}</p>
+    <div class="prato">{{prato}}{{selo}}</div>
+    <div class="apoio">
+      <p class="descricao">{{descricao}}</p>
+      <a class="zap zap-capa" href="{{zapGeral}}" target="_blank" rel="noopener">{{iconeZap}}Pedir pelo WhatsApp</a>
+      {{infos}}
+    </div>
+  </div>
+</header>
+<nav class="categorias" aria-label="Categorias do cardápio">
+  <div class="trilho">{{navegacao}}</div>
+  <a class="zap zap-nav" href="{{zapGeral}}" target="_blank" rel="noopener">{{iconeZap}}Pedir pelo WhatsApp</a>
+</nav>
+<main>
+{{secoes}}
+</main>
+<footer>
+  <h2>{{nome}}</h2>
+  {{infos}}
+  {{rodapeDemo}}
+</footer>
+<a class="zap zap-fixo" href="{{zapGeral}}" target="_blank" rel="noopener">{{iconeZap}}Pedir pelo WhatsApp</a>
+<script>
+{{js}}
+</script>
+</body>
+</html>

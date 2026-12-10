@@ -1,0 +1,138 @@
+/* Ideia visual: o toldo de lanchonete. Listras no topo e recortes em onda
+   separando as categorias, cada uma num campo de cor do restaurante.
+   Nenhum dado ou cor de restaurante mora aqui: tudo chega por variáveis. */
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:60px;color-scheme:light;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--principal);color:#1d1512;font:16px/1.5 var(--fonte-texto),system-ui,sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3,p,ul{margin:0}
+h1,h2,h3{font-family:var(--fonte-titulo),system-ui,sans-serif;font-weight:900;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:break-word}
+a{color:inherit}
+:focus-visible{outline:3px solid #1d1512;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+
+.demo{background:#1d1512;color:#fff;text-align:center;font-size:14px;padding:8px 16px}
+
+/* capa: cartaz com frase gigante, prato saltando do disco e selo de preço */
+.capa{position:relative;overflow:hidden;color:var(--principal-texto);--eixo:50% 62%;
+  background:repeating-conic-gradient(from 4deg at var(--eixo),color-mix(in srgb,var(--principal) 91%,#fff) 0 8deg,var(--principal) 8deg 16deg)}
+.toldo{position:relative;z-index:3;height:calc(var(--l)*1.1);--l:40px;--r:calc(var(--l)/2);
+  background:
+    radial-gradient(circle at var(--r) 0,var(--toldo) calc(var(--r) - .5px),#0000 var(--r)) 0 100%/calc(var(--l)*2) var(--r) repeat-x,
+    radial-gradient(circle at calc(var(--r)*3) 0,#fff calc(var(--r) - .5px),#0000 var(--r)) 0 100%/calc(var(--l)*2) var(--r) repeat-x,
+    linear-gradient(90deg,var(--toldo) 50%,#fff 0) 0 0/calc(var(--l)*2) calc(100% - var(--r) + .5px) repeat-x;
+  filter:drop-shadow(0 5px 0 #0003)}
+.palco{position:relative;max-width:1280px;margin:auto;padding:16px 20px 24px}
+.marca{position:relative;z-index:2;display:flex;align-items:center;gap:12px}
+.logo{width:60px;height:60px;flex:none;border-radius:50%;background:#fff;overflow:hidden}
+.logo img{object-fit:contain}
+h1{font-size:26px;line-height:1}
+.chamada{position:relative;font-family:var(--fonte-titulo),system-ui,sans-serif;font-weight:900;letter-spacing:-.03em;line-height:.84;margin-top:16px;
+  font-size:min(calc((100vw - 40px)/var(--letras)/.6),27vw,17svh)}
+.chamada span{display:block;white-space:nowrap}
+.prato{position:relative;width:min(84vw,44svh,440px);aspect-ratio:1;margin:10px auto 0}
+.disco{position:absolute;inset:0;border-radius:50%;background:var(--toldo);overflow:hidden}
+.prato>img{position:absolute;inset:0;object-fit:contain;transform:scale(.97) rotate(-4deg);filter:drop-shadow(0 18px 12px #0005)}
+.selo{position:absolute;right:-4%;bottom:-3%;width:136px;height:136px;display:grid;place-content:center;justify-items:center;text-align:center;text-decoration:none;color:#1d1512;transform:rotate(8deg);transition:transform .2s}
+.selo:hover{transform:rotate(0) scale(1.06)}
+.selo svg{position:absolute;inset:0;width:100%;height:100%;fill:#fff;filter:drop-shadow(0 4px 0 #0004)}
+.selo span{position:relative;max-width:96px;font-size:14px;font-weight:700;line-height:1.1}
+.selo strong{position:relative;font:900 22px/1.15 var(--fonte-titulo),system-ui,sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.apoio{position:relative;margin-top:18px}
+.descricao{font-size:18px;line-height:1.4;max-width:30em}
+.infos{list-style:none;padding:0;margin-top:14px;display:grid;gap:4px;font-weight:600}
+@media(prefers-reduced-motion:no-preference){
+  .prato>img{animation:cai .6s cubic-bezier(.2,1.3,.4,1) backwards}
+  .selo{animation:carimba .35s .5s cubic-bezier(.2,1.5,.5,1) backwards}
+}
+@keyframes cai{from{transform:translateY(-70%) scale(.97) rotate(8deg)}}
+@keyframes carimba{from{transform:scale(0) rotate(-50deg)}}
+
+/* botões de WhatsApp */
+.zap{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:99px;background:#25d366;color:#05290f;font-weight:800;text-decoration:none;white-space:nowrap;transition:background .15s,transform .15s}
+.zap:hover{background:#3fe27c}
+.zap:active{transform:scale(.97)}
+.zap svg{width:20px;height:20px;flex:none}
+.zap-capa,.zap-nav{display:none}
+.zap-fixo{position:fixed;z-index:20;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));min-height:56px;font-size:18px;box-shadow:0 4px 18px #0006;border:2px solid #05290f}
+
+/* navegação entre categorias */
+.categorias{position:sticky;top:0;z-index:10;background:#fff;display:flex;align-items:center;gap:16px;box-shadow:0 2px 0 #1d151222}
+.trilho{position:relative;flex:1;display:flex;gap:6px;overflow-x:auto;padding:8px 16px;scrollbar-width:none}
+.trilho::-webkit-scrollbar{display:none}
+.trilho a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;text-decoration:none;font-weight:700;transition:background .15s}
+.trilho a:hover{background:#1d151212}
+.trilho a[aria-current]{background:var(--cor);color:var(--texto)}
+
+/* categorias */
+.categoria{position:relative;background:var(--cor);color:var(--texto);padding:56px 16px 44px}
+.categoria::after{content:"";position:absolute;z-index:1;top:calc(100% - .5px);left:0;right:0;height:20px;background:radial-gradient(circle at 50% 0,var(--cor) 19.5px,#0000 20px) 50% 0/40px 20px repeat-x}
+.miolo{max-width:1200px;margin:auto}
+.categoria h2{font-size:clamp(38px,10vw,64px);line-height:1}
+.categoria h2+p{font-size:18px;margin-top:8px;max-width:38em}
+.produtos{display:grid;gap:16px;margin-top:24px}
+
+/* cards */
+.produto{background:#fff;color:#1d1512;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.produto .foto{aspect-ratio:4/3;overflow:hidden;background:#eee}
+.produto .foto img{transition:transform .4s}
+.produto:hover .foto img{transform:scale(.97)}
+.produto .dados{flex:1;display:flex;flex-direction:column;padding:16px}
+.produto h3{font-size:24px;line-height:1.1}
+.produto p{margin-top:6px;color:#594c46}
+.compra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:14px}
+.preco{font:900 26px/1 var(--fonte-titulo),system-ui,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.destaque .foto{aspect-ratio:1}
+.destaque h3{font-size:34px}
+.destaque .preco{font-size:34px}
+
+footer{background:var(--principal);color:var(--principal-texto);padding:64px 20px 110px}
+footer>*{max-width:1200px;margin-inline:auto}
+footer h2{font-size:34px;line-height:1}
+footer .nota{margin-top:18px;font-size:14px;max-width:1200px}
+
+@media(min-width:600px){
+  .produtos{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .produto{grid-column:span 3}
+  .destaque{grid-column:1/-1;display:grid;grid-template-columns:3fr 2fr}
+  .destaque .foto{aspect-ratio:auto;min-height:340px;position:relative}
+  .destaque .foto img{position:absolute;inset:0}
+  .destaque .dados{padding:28px;justify-content:center}
+  .destaque p{font-size:18px}
+  .destaque .compra{margin-top:14px}
+}
+@media(min-width:600px) and (max-width:899.98px){
+  .produto.impar{grid-column:1/-1}
+  .produto.impar:not(.destaque) .foto{aspect-ratio:2}
+  .zap-fixo{left:50%;right:auto;width:380px;margin-left:-190px}
+}
+@media(min-width:900px){
+  .capa{--eixo:72% 56%}
+  .toldo{--l:56px}
+  .palco{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);grid-template-rows:auto auto 1fr;column-gap:24px;padding:20px 40px 24px}
+  .logo{width:76px;height:76px}
+  h1{font-size:34px}
+  .chamada{margin-top:18px;font-size:min(calc(min(100vw - 80px,1200px)*.54/var(--letras)/.6),200px,21svh)}
+  .prato{grid-area:1/2/4/3;align-self:center;width:min(100%,74svh,600px);margin:0 auto}
+  .selo{width:184px;height:184px;right:-3%;bottom:0}
+  .selo span{font-size:17px;max-width:130px}
+  .selo strong{font-size:31px}
+  .apoio{margin-top:22px}
+  .capa .infos{display:flex;flex-wrap:wrap;gap:4px 24px}
+  .descricao{font-size:19px}
+  .zap-capa{display:inline-flex;margin-top:20px;min-height:56px;padding:0 26px;font-size:18px}
+  .zap-nav{display:inline-flex}
+  .zap-fixo{display:none}
+  .categorias{padding-inline:max(24px,calc((100vw - 1200px)/2))}
+  .trilho{padding-inline:0}
+  .categoria{padding:84px 40px 64px}
+  .produtos{gap:22px;margin-top:32px}
+  .produto{grid-column:span 2}
+  .produto.meia{grid-column:span 3}
+  .produto.meia .foto{aspect-ratio:16/9}
+  .destaque{grid-column:1/-1}
+  .destaque .foto{min-height:460px}
+  .destaque .dados{padding:44px}
+  .destaque h3,.destaque .preco{font-size:46px}
+  footer{padding:72px 40px 56px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
