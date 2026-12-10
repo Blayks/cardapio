@@ -12,8 +12,20 @@ Precisa só do Node 20.11 ou mais novo, sem instalar mais nada.
 5. Abra `nome-do-cliente/index.html` para conferir. Depois de enviar ao GitHub, fica em
    `https://blayks.github.io/cardapio/nome-do-cliente/`.
 
+## Publicar no Cloudflare
+
+Cada cardápio é um projeto no Cloudflare Pages:
+
+```
+npx wrangler pages project create nome-do-cliente --production-branch main --force   (só na primeira vez)
+npx wrangler pages deploy nome-do-cliente --project-name nome-do-cliente --branch main
+```
+
+O endereço aparece na criação do projeto. Coloque-o no campo `url` do `dados.json` e gere de novo antes do deploy.
+
 ## Campos do dados.json
 
+- `url` (opcional): endereço público da página, usado na prévia do link. Sem ele, vale o endereço do GitHub Pages.
 - `whatsapp`: só números, com 55 e DDD.
 - `horario`, `endereco`, `visual.logo` e a `descricao` da categoria são opcionais.
 - `visual.chamada`: a frase gigante da capa, uma linha por item (1 a 3 linhas, até 14 letras cada).

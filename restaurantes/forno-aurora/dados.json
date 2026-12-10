@@ -1,5 +1,6 @@
 {
   "demonstracao": true,
+  "url": "https://forno-aurora.pages.dev/",
   "nome": "Forno Aurora",
   "descricao": "Pizza de massa fina, borda alta e fermentação lenta, assada no forno a lenha.",
   "whatsapp": "5541987965404",
@@ -9,9 +10,9 @@
     "logo": "logo.svg",
     "chamada": ["Borda", "que estala."],
     "recorte": "fotos/recorte.webp",
-    "produto_capa": "Margherita",
+    "produto_capa": "Pizza Aurora",
     "capa": "fotos/capa.jpg",
-    "capa_alt": "Pizza margherita com manjericão fresco",
+    "capa_alt": "Pizza com calabresa, champignon, azeitona e pimentão",
     "cor_principal": "#4A1640",
     "cor_toldo": "#F2581B",
     "fonte_titulo": "Outfit",
@@ -23,7 +24,8 @@
       "descricao": "Todas com oito fatias.",
       "cor": "#F9A21A",
       "produtos": [
-        { "nome": "Margherita", "descricao": "Molho de tomate, muçarela, manjericão fresco e azeite.", "preco": 59.9, "imagem": "fotos/margherita.jpg", "destaque": true },
+        { "nome": "Pizza Aurora", "descricao": "A da casa: calabresa, champignon, azeitona preta, pimentão, muçarela e orégano.", "preco": 64.9, "imagem": "fotos/aurora.jpg", "destaque": true },
+        { "nome": "Margherita", "descricao": "Molho de tomate, muçarela, manjericão fresco e azeite.", "preco": 59.9, "imagem": "fotos/margherita.jpg" },
         { "nome": "Pepperoni", "descricao": "Muçarela e muito pepperoni sobre molho de tomate.", "preco": 67.9, "imagem": "fotos/pepperoni.jpg" },
         { "nome": "Frango da casa", "descricao": "Frango, cebola roxa, queijo derretido e coentro.", "preco": 64.9, "imagem": "fotos/frango.jpg" },
         { "nome": "Espinafre com queijo de cabra", "descricao": "Folhas de espinafre e queijo de cabra sobre molho de tomate.", "preco": 69.9, "imagem": "fotos/espinafre.jpg" },

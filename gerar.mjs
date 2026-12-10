@@ -33,6 +33,7 @@ function validar(d, pasta) {
   const cor = (v, campo) => { if (!/^#[0-9a-f]{6}$/i.test(v ?? '')) erros.push(`"${campo}" precisa ser uma cor como #E23A24`); };
   texto(d.nome, 'nome'); texto(d.descricao, 'descricao');
   if (!/^55\d{10,11}$/.test(d.whatsapp ?? '')) erros.push('"whatsapp" precisa ter só números, com 55 e DDD (ex.: 5541999998888)');
+  if (d.url !== undefined && !/^https:\/\/[a-z0-9.-]+\/([\w-]+\/)*$/.test(d.url)) erros.push('"url" precisa ser o endereço completo, com https e barra no fim (ex.: https://nome.pages.dev/)');
   const v = d.visual ?? {};
   if (v.logo) arquivo(v.logo, 'visual.logo');
   arquivo(v.capa, 'visual.capa');
@@ -98,7 +99,7 @@ function gerar(slug) {
   const estrela = Array.from({ length: 36 }, (_, i) => { const r = i % 2 ? 43 : 50, a = i * Math.PI / 18; return `${(50 + r * Math.cos(a)).toFixed(1)},${(50 + r * Math.sin(a)).toFixed(1)}`; }).join(' ');
 
   const infos = [d.horario, d.endereco].filter(Boolean).map(t => `<li>${esc(t)}</li>`).join('');
-  const url = `${URL_BASE}/${slug}/`;
+  const url = d.url ?? `${URL_BASE}/${slug}/`;
   const campos = {
     titulo: esc(`${d.nome} | Cardápio digital`), nome: esc(d.nome), descricao: esc(d.descricao), url, urlCapa: url + src(v.capa),
     corPrincipal: v.cor_principal,
