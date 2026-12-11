@@ -6,7 +6,7 @@ import { join, dirname, resolve, sep } from 'node:path';
 
 const URL_BASE = 'https://blayks.github.io/cardapio';
 const RAIZ = import.meta.dirname;
-const RESERVADOS = ['demo', 'modelo', 'restaurantes']; // demo/ é a demonstração antiga, que continua no ar
+const RESERVADOS = ['demo', 'venda', 'modelo', 'restaurantes']; // demo/ é a demonstração antiga, que continua no ar
 const ler = (...p) => readFileSync(join(RAIZ, ...p), 'utf8');
 const modelo = { html: ler('modelo/pagina.html'), css: ler('modelo/estilo.css'), js: ler('modelo/script.js') };
 

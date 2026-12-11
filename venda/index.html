@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veja seu cardápio digital pronto</title>
+<meta name="description" content="Digite o nome do seu restaurante e veja na hora como fica o cardápio digital, com pedido direto no seu WhatsApp.">
+<meta name="theme-color" content="#FFC629">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Veja seu cardápio digital pronto">
+<meta property="og:description" content="Digite o nome do seu restaurante e veja na hora como fica, com pedido direto no WhatsApp.">
+<meta property="og:image" content="https://cardapio-pronto.pages.dev/previa.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@900&family=Figtree:wght@400;600;700;800&display=swap">
+<style>
+:root{--p:#FFC629;--t:#E23A24;--tx:#1d1512;--ink:#1d1512;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.5 Figtree,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
+h1,h2,h3,p,ul,ol,fieldset{margin:0;padding:0;border:0}
+h1,h2,h3,.frase{font-family:Gabarito,system-ui,sans-serif;font-weight:900;letter-spacing:-.025em;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.miolo{max-width:1120px;margin:auto;padding-inline:20px}
+.raios{background:repeating-conic-gradient(from 4deg at 50% 60%,color-mix(in srgb,var(--p) 91%,#fff) 0 8deg,var(--p) 8deg 16deg);color:var(--tx)}
+.toldo{height:calc(var(--l)*1.1);--l:40px;--r:calc(var(--l)/2);background:
+ radial-gradient(circle at var(--r) 0,var(--t) calc(var(--r) - .5px),#0000 var(--r)) 0 100%/calc(var(--l)*2) var(--r) repeat-x,
+ radial-gradient(circle at calc(var(--r)*3) 0,#fff calc(var(--r) - .5px),#0000 var(--r)) 0 100%/calc(var(--l)*2) var(--r) repeat-x,
+ linear-gradient(90deg,var(--t) 50%,#fff 0) 0 0/calc(var(--l)*2) calc(100% - var(--r) + .5px) repeat-x;filter:drop-shadow(0 4px 0 #0003)}
+
+.topo .miolo{display:grid;gap:26px;padding-block:28px 48px}
+h1{font-size:clamp(40px,11vw,68px);line-height:.95}
+.sub{font-size:19px;line-height:1.4;margin-top:14px;max-width:30em}
+form{background:#fff;color:var(--ink);border-radius:20px;padding:20px;display:grid;gap:18px}
+input[type=text]{color:var(--ink)!important}
+.campo{margin-top:20px}
+label.t,legend{font-weight:800;font-size:16px;margin-bottom:8px;display:block}
+input[type=text]{width:100%;min-height:54px;font:700 19px Figtree,sans-serif;color:inherit;padding:0 16px;border:2px solid var(--ink);border-radius:12px;background:#fff}
+input::placeholder{color:#75675f;font-weight:400}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops label{position:relative;cursor:pointer}
+.ops input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.ops span{display:flex;align-items:center;min-height:44px;padding:0 15px;border-radius:99px;border:2px solid #1d151233;font-weight:700}
+.ops input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cores span{width:48px;height:48px;min-height:0;padding:0;border:0;border-radius:50%;background:linear-gradient(135deg,var(--a) 62%,var(--b) 62%)}
+.cores input:checked+span{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink);background:linear-gradient(135deg,var(--a) 62%,var(--b) 62%)}
+.ops input:focus-visible+span{outline:3px solid var(--ink);outline-offset:5px}
+.zap,.sec{display:flex;align-items:center;justify-content:center;gap:9px;min-height:58px;padding:8px 22px;border-radius:99px;font:800 18px/1.2 Figtree,sans-serif;text-decoration:none;text-align:center;cursor:pointer}
+.zap{background:#25d366;color:#05290f;border:0}.zap:hover{background:#3fe27c}.zap:active{transform:scale(.98)}
+.zap svg{width:22px;flex:none}
+.sec{background:none;border:2px solid var(--ink);color:var(--ink);min-height:48px;font-size:16px;width:100%}
+.nota{font-size:14px;color:#594c46;text-align:center;margin-top:-8px}
+
+/* celular com a prévia */
+.fone{width:min(330px,86vw);margin:auto;background:#1d1512;border-radius:44px;padding:11px;box-shadow:0 22px 40px #0005}
+.tela{container-type:inline-size;border-radius:34px;overflow:hidden;aspect-ratio:9/15.6;display:flex;flex-direction:column;position:relative;box-shadow:inset 0 0 0 1px #fff3}
+.tela .toldo{--l:34px;flex:none}
+.tela .in{flex:1;padding:14px 16px 0;display:flex;flex-direction:column}
+.marca{display:flex;align-items:center;gap:9px}
+.letra{width:42px;height:42px;flex:none;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-content:center;font:900 23px/1 Gabarito,sans-serif}
+.marca b{font:900 20px/1.05 Gabarito,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.frase{font-size:calc(86cqw/var(--n)/.56);line-height:.88;margin-top:14px}
+.frase span{display:block;white-space:nowrap}
+.prato{position:relative;width:82%;aspect-ratio:1;margin:16px auto 0}
+.prato i{position:absolute;inset:0;border-radius:50%;background:var(--t)}
+.prato img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scale(.96) rotate(-4deg);filter:drop-shadow(0 12px 8px #0005)}
+.fake{position:absolute;left:14px;right:14px;bottom:14px;min-height:46px;border-radius:99px;background:#25d366;color:#05290f;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px}
+.fake svg{width:19px}
+@media(prefers-reduced-motion:no-preference){.cai{animation:cai .5s cubic-bezier(.2,1.3,.4,1)}@keyframes cai{from{transform:translateY(-60%) scale(.96) rotate(8deg);opacity:0}}}
+
+section{padding-block:56px}
+h2{font-size:clamp(34px,8vw,52px);line-height:1}
+.passos{list-style:none;display:grid;gap:26px;margin-top:28px}
+.passos h3{font-size:24px;line-height:1.1}.passos p{margin-top:6px;color:#4d413b}
+.preco{background:var(--ink);color:#fff}
+.preco .miolo{display:grid;gap:30px}
+.valor{font:900 clamp(84px,24vw,150px)/.85 Gabarito,sans-serif;letter-spacing:-.04em;white-space:nowrap;margin-top:18px}
+.inclui{list-style:none;display:grid;gap:12px;font-size:18px}
+.inclui li{padding-left:32px;position:relative}
+.inclui li::before{content:"";position:absolute;left:3px;top:6px;width:16px;height:8px;border:solid #25d366;border-width:0 0 4px 4px;transform:rotate(-45deg)}
+.preco .zap{margin-top:24px}
+.pagar{background:#f4f1ee}.pagar .miolo{display:grid;gap:28px;align-items:center}
+.pagar .sub{margin-top:12px}.acoes{display:grid;gap:12px;margin-top:22px;max-width:440px}
+.duvida{text-align:center;font-weight:700;padding:10px}
+.pagar figure{margin:0;justify-self:center;background:#fff;border-radius:20px;padding:16px;text-align:center;font-weight:800}
+.pagar figure img{width:min(240px,64vw);height:auto;display:block}
+.ex{display:grid;gap:16px;margin-top:26px}
+.ex a{display:flex;align-items:center;gap:16px;border-radius:20px;padding:20px;text-decoration:none;font:900 26px/1.05 Gabarito,sans-serif}
+.ex img{width:104px;height:104px;object-fit:contain;flex:none}
+.ex small{display:block;font:600 16px/1.4 Figtree,sans-serif;margin-top:4px;text-decoration:underline}
+details{border-top:2px solid #1d15121f;padding:4px 0}details:last-child{border-bottom:2px solid #1d15121f}
+summary{cursor:pointer;font-weight:800;font-size:18px;padding:14px 0}details p{padding-bottom:16px;max-width:44em;color:#4d413b}
+.duvidas{margin-top:22px}
+footer{padding:28px 0;font-size:14px}
+@media(min-width:860px){
+ .topo .miolo{grid-template-columns:minmax(0,1fr) 350px;column-gap:64px;align-items:center;padding-block:44px 60px}
+ .fone{grid-area:1/2/3/3;width:350px}
+ h1{font-size:60px}
+ .passos{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+ .preco .miolo{grid-template-columns:1fr 1fr;align-items:center;gap:60px}
+ .ex{grid-template-columns:1fr 1fr}
+ .pagar .miolo{grid-template-columns:1fr auto;gap:60px}
+ section{padding-block:80px}
+}
+</style>
+</head>
+<body>
+<header class="topo raios">
+  <div class="toldo"></div>
+  <div class="miolo">
+    <div>
+      <h1 id="titulo">Digite o nome e veja seu cardápio pronto.</h1>
+      <p class="sub">Um cardápio digital com a cara do seu restaurante e pedido direto no seu WhatsApp. A prévia é grátis e aparece aqui, agora.</p>
+      <div class="campo"><label class="t" for="nome">Nome do restaurante</label>
+      <input type="text" id="nome" form="form" maxlength="32" autocomplete="organization" placeholder="Ex.: Lanches do João"></div>
+    </div>
+    <div class="fone" aria-label="Prévia do cardápio no celular" role="img">
+      <div class="tela raios">
+        <div class="toldo"></div>
+        <div class="in">
+          <div class="marca"><span class="letra" id="letra">S</span><b id="nomePrev">Seu Restaurante</b></div>
+          <div class="frase" id="frase"></div>
+          <div class="prato"><i></i><img id="prato" src="burger.webp" alt=""></div>
+        </div>
+        <div class="fake"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#zap"/></svg>Pedir pelo WhatsApp</div>
+      </div>
+    </div>
+    <form id="form">
+      <fieldset><legend>O que você vende?</legend><div class="ops" id="tipos"></div></fieldset>
+      <fieldset><legend>Cor da sua marca</legend><div class="ops cores" id="cores"></div></fieldset>
+      <button class="zap" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#zap"/></svg>Quero o meu por R$ 97</button>
+      <p class="nota">Leva você ao pagamento por Pix, logo abaixo.</p>
+      <button class="sec" type="button" id="copiar">Copiar link desta prévia</button>
+    </form>
+  </div>
+</header>
+<main>
+<section class="pagar" id="pagar"><div class="miolo">
+  <div>
+    <h2>Gostou? Pague R$ 97 no Pix.</h2>
+    <p class="sub">Depois, toque em mandar o comprovante. Sua prévia vai junto, e a gente já começa pelos seus produtos.</p>
+    <div class="acoes">
+      <button class="sec" type="button" id="copiarPix">Copiar Pix copia e cola</button>
+      <a class="zap" id="paguei" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#zap"/></svg>Já paguei, mandar comprovante</a>
+      <a class="duvida" id="duvida" href="#" target="_blank" rel="noopener">Tenho uma dúvida antes de pagar</a>
+    </div>
+  </div>
+  <figure><img src="pix.svg" alt="QR Code do Pix de R$ 97" width="260" height="260"><figcaption>R$ 97,00 · Pix</figcaption></figure>
+</div></section>
+<section class="miolo">
+  <h2>Como funciona</h2>
+  <ol class="passos">
+    <li><h3>Você monta a prévia</h3><p>Nome, tipo de comida e cor. Toque no botão e ela chega para a gente no WhatsApp.</p></li>
+    <li><h3>Manda os produtos</h3><p>Nome, preço e foto de cada um. Pode ser a foto do cardápio que você já tem.</p></li>
+    <li><h3>Entra no ar em até 24 horas</h3><p>O prazo conta depois que recebemos os produtos e o pagamento. Você recebe o link para colocar no Instagram e no WhatsApp.</p></li>
+  </ol>
+</section>
+<section class="preco"><div class="miolo">
+  <div><h2>Uma vez só, sem mensalidade.</h2><p class="valor">R$ 97</p>
+  <a class="zap" href="#form">Montar minha prévia</a></div>
+  <ul class="inclui">
+    <li>Página própria, com link para divulgar</li>
+    <li>Até 30 produtos com foto, descrição e preço</li>
+    <li>Botão de pedido no WhatsApp em cada produto</li>
+    <li>Suas cores e seu logo</li>
+    <li>Feito para o celular do cliente</li>
+    <li>Ajustes de preço e produto por 30 dias</li>
+    <li>Sem comissão sobre os seus pedidos</li>
+  </ul>
+</div></section>
+<section class="miolo">
+  <h2>Abra e teste</h2>
+  <div class="ex">
+    <a href="https://sabia-lanches.pages.dev" target="_blank" rel="noopener" style="background:#FFC629"><img src="burger.webp" alt=""><span>Sabiá Lanches<small>Ver demonstração</small></span></a>
+    <a href="https://forno-aurora.pages.dev" target="_blank" rel="noopener" style="background:#4A1640;color:#fff"><img src="pizza.webp" alt=""><span>Forno Aurora<small>Ver demonstração</small></span></a>
+  </div>
+  <p style="margin-top:14px;color:#4d413b">São restaurantes fictícios, criados para mostrar o resultado.</p>
+</section>
+<section class="miolo" style="padding-top:0">
+  <h2>Dúvidas</h2>
+  <div class="duvidas">
+    <details><summary>Já estou no iFood. Serve para mim?</summary><p>Serve. Os dois funcionam juntos. Este cardápio é para quem já chama você no WhatsApp, e não cobramos comissão por pedido.</p></details>
+    <details><summary>O cliente consegue montar um carrinho?</summary><p>Ainda não. Cada produto tem um botão que abre o seu WhatsApp com o nome e o preço já escritos, e o cliente completa o pedido na conversa.</p></details>
+    <details><summary>E se eu não tiver fotos?</summary><p>Fotos tiradas com o celular, perto de uma janela, já resolvem. Também podemos usar fotos ilustrativas enquanto você não tem as suas.</p></details>
+    <details><summary>Como eu pago?</summary><p>Por Pix, nesta página, depois de ver a prévia. A chave é o celular (41) 98796-5404. No app do banco aparece o nome do titular da conta.</p></details>
+    <details><summary>E depois dos 30 dias de ajustes?</summary><p>O cardápio continua no ar. Novas mudanças são combinadas à parte.</p></details>
+  </div>
+</section>
+</main>
+<footer class="raios"><div class="miolo">As fotos da prévia são ilustrativas.</div></footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="zap" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.900-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.3-.4.7-1.300a.5.5 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200c0 1.300.9 2.500 1.100 2.700s1.900 2.900 4.500 4c1.700.7 2.300.8 3.100.6.5 0 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.3-.2-.5-.3Z"/></symbol></svg>
+<script>
+{
+  const WHATSAPP = '5541987965404';
+  const TIPOS = {
+    burger: ['Lanches', ['Vem com', 'fome.']],
+    pizza: ['Pizza', ['Borda', 'que estala.']],
+    marmita: ['Marmita', ['Comida', 'de verdade.']],
+    doce: ['Doces', ['Só mais', 'um pedaço.']],
+  };
+  const CORES = {
+    amarelo: ['#FFC629', '#E23A24', '#1d1512'], vermelho: ['#D93420', '#FFC629', '#ffffff'], roxo: ['#4A1640', '#F2581B', '#ffffff'],
+    verde: ['#0E7A57', '#FFC629', '#ffffff'], azul: ['#2446D8', '#FF9DC1', '#ffffff'], rosa: ['#FF9DC1', '#D93420', '#1d1512'],
+  };
+  const PIX = '00020126360014br.gov.bcb.pix0114+5541987965404520400005303986540597.005802BR5915CARDAPIO PRONTO6008CURITIBA62140510CARDAPIO9763047E8B';
+  const $ = id => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+  const est = {
+    nome: (q.get('nome') || '').slice(0, 32),
+    tipo: Object.hasOwn(TIPOS, q.get('tipo')) ? q.get('tipo') : 'burger',
+    cor: Object.hasOwn(CORES, q.get('cor')) ? q.get('cor') : 'amarelo',
+  };
+  $('tipos').innerHTML = Object.entries(TIPOS).map(([k, [t]]) => `<label><input type="radio" name="tipo" value="${k}"><span>${t}</span></label>`).join('');
+  $('cores').innerHTML = Object.entries(CORES).map(([k, [a, b]]) => `<label><input type="radio" name="cor" value="${k}" aria-label="${k}"><span style="--a:${a};--b:${b}"></span></label>`).join('');
+  $('nome').value = est.nome;
+  document.querySelector(`[name=tipo][value=${est.tipo}]`).checked = true;
+  document.querySelector(`[name=cor][value=${est.cor}]`).checked = true;
+  if (est.nome.trim()) { $('titulo').textContent = `${est.nome.trim()}, seu cardápio pode ficar assim.`; document.title = `${est.nome.trim()}: prévia do cardápio`; }
+
+  const link = () => {
+    const u = new URL(location.href.split(/[?#]/)[0]);
+    if (est.nome.trim()) u.searchParams.set('nome', est.nome.trim());
+    u.searchParams.set('tipo', est.tipo); u.searchParams.set('cor', est.cor);
+    return u.href;
+  };
+  const pintar = trocouPrato => {
+    const [p, t, tx] = CORES[est.cor], linhas = TIPOS[est.tipo][1], nome = est.nome.trim() || 'Seu Restaurante', r = document.documentElement.style;
+    r.setProperty('--p', p); r.setProperty('--t', t); r.setProperty('--tx', tx);
+    $('nomePrev').textContent = nome; $('letra').textContent = [...nome][0].toUpperCase();
+    $('frase').style.setProperty('--n', Math.max(...linhas.map(l => l.length)) + .6);
+    $('frase').innerHTML = linhas.map(l => `<span>${l}</span>`).join('');
+    const img = $('prato');
+    if (trocouPrato) { img.src = est.tipo + '.webp'; img.classList.remove('cai'); void img.offsetWidth; img.classList.add('cai'); }
+    try { history.replaceState(null, '', link()); } catch {}
+  };
+  document.addEventListener('input', e => { est[e.target.id === 'nome' ? 'nome' : e.target.name] = e.target.value; pintar(e.target.name === 'tipo'); });
+  $('form').addEventListener('submit', e => {
+    e.preventDefault();
+    if (!est.nome.trim()) { $('nome').setCustomValidity('Digite o nome do restaurante.'); $('nome').reportValidity(); $('nome').setCustomValidity(''); return; }
+    $('pagar').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+  const dados = () => `*Restaurante:* ${est.nome.trim() || '(não informado)'}\n*Vendo:* ${TIPOS[est.tipo][0]}\n*Cor:* ${est.cor}\n*Prévia:* ${link()}`;
+  const zap = t => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
+  $('paguei').addEventListener('click', () => { $('paguei').href = zap(`Olá! Fiz o Pix de R$ 97 do cardápio digital. Vou mandar o comprovante aqui.\n\n${dados()}`); });
+  $('duvida').addEventListener('click', () => { $('duvida').href = zap(`Olá! Vi a prévia do meu cardápio digital e tenho uma dúvida.\n\n${dados()}`); });
+  $('copiarPix').addEventListener('click', async () => {
+    let ok = true; try { await navigator.clipboard.writeText(PIX); } catch { ok = false; }
+    $('copiarPix').textContent = ok ? 'Pix copiado. Cole no app do banco' : 'Não deu para copiar. Use o QR Code';
+    setTimeout(() => { $('copiarPix').textContent = 'Copiar Pix copia e cola'; }, 3000);
+  });
+  $('copiar').addEventListener('click', async () => {
+    let ok = true; try { await navigator.clipboard.writeText(link()); } catch { ok = false; }
+    $('copiar').textContent = ok ? 'Link copiado' : 'Copie o endereço no topo do navegador';
+    setTimeout(() => { $('copiar').textContent = 'Copiar link desta prévia'; }, 2500);
+  });
+  pintar(true);
+}
+</script>
+</body>
+</html>

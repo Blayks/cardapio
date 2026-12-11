@@ -42,4 +42,5 @@ O endereço aparece na criação do projeto. Coloque-o no campo `url` do `dados.
 - `modelo/`: HTML, CSS e JS compartilhados. Mudou aqui, rode `node gerar.mjs` para atualizar todos.
 - `restaurantes/`: dados e imagens de cada cliente.
 - `<nome>/`: páginas geradas. Não edite à mão.
+- `venda/`: página de vendas com prévia ao vivo e Pix, em https://cardapio-pronto.pages.dev. Deploy: `npx wrangler pages deploy venda --project-name cardapio-pronto --branch main`.
 - `demo/`: demonstração antiga (Burger do Zé), feita fora deste gerador.
